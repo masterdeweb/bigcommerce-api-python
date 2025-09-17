@@ -207,7 +207,9 @@ class OAuthConnection(Connection):
         self.rate_limit = {}
 
     def full_path(self, url):
-        return "https://" + self.host + self.api_path.format(self.store_hash, url)
+        if url and isinstance(url, str) and url.startswith('v3/'):
+            return "https://" + self.host + "/stores/{}/".format(self.store_hash) + url
+        return "https://" + self.host + self.api_path.format(self.store_hash, url)        
 
     @staticmethod
     def _oauth_headers(cid, atoken):
